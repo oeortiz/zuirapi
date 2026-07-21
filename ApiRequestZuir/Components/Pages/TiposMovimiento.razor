@@ -1,0 +1,114 @@
+@page "/tipos-movimiento"
+@using ApiRequestZuir.Models
+@using ApiRequestZuir.Services
+@inject ITipoMovimientoService TipoMovimientoService
+@inject IJSRuntime JsRuntime
+
+<PageTitle>Tipos de Movimiento</PageTitle>
+
+<h1>Tipos de Movimiento</h1>
+
+<p>
+    <a class="btn btn-primary" href="tipos-movimiento/nuevo">+ Nuevo Tipo de Movimiento</a>
+</p>
+
+@if (errorMessage is not null)
+{
+    <div class="alert alert-danger" role="alert">
+        Error al consultar la API: @errorMessage
+    </div>
+    <button class="btn btn-secondary" @onclick="CargarDatosAsync">Reintentar</button>
+}
+else if (tipos is null)
+{
+    <p><em>Cargando...</em></p>
+}
+else if (tipos.Count == 0)
+{
+    <p><em>No se encontraron registros.</em></p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Descripción</th>
+                <th>Activa</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var tipo in tipos)
+            {
+                <tr>
+                    <td>@tipo.Codigo</td>
+                    <td>@tipo.Descripcion</td>
+                    <td>@(tipo.VActiva ? "Sí" : "No")</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-danger"
+                                disabled="@(eliminandoCodigo == tipo.Codigo)"
+                                @onclick="() => EliminarAsync(tipo)">
+                            @(eliminandoCodigo == tipo.Codigo ? "Eliminando..." : "Eliminar")
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<TipoMovimiento>? tipos;
+    private string? errorMessage;
+    private int? eliminandoCodigo;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await CargarDatosAsync();
+    }
+
+    private async Task CargarDatosAsync()
+    {
+        errorMessage = null;
+        tipos = null;
+        StateHasChanged();
+
+        try
+        {
+            tipos = await TipoMovimientoService.GetTiposMovimientoAsync();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+    }
+
+    private async Task EliminarAsync(TipoMovimiento tipo)
+    {
+        var confirmado = await JsRuntime.InvokeAsync<bool>(
+            "confirm", $"¿Eliminar el tipo de movimiento \"{tipo.Descripcion}\" (código {tipo.Codigo})?");
+
+        if (!confirmado)
+        {
+            return;
+        }
+
+        eliminandoCodigo = tipo.Codigo;
+        errorMessage = null;
+        StateHasChanged();
+
+        var (success, error) = await TipoMovimientoService.EliminarTipoMovimientoAsync(tipo.Codigo);
+
+        eliminandoCodigo = null;
+
+        if (success)
+        {
+            tipos?.Remove(tipo);
+        }
+        else
+        {
+            errorMessage = error ?? "No se pudo eliminar el tipo de movimiento.";
+        }
+    }
+}

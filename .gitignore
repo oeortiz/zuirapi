@@ -1,0 +1,15 @@
+# Carpetas y configuraciones de Visual Studio
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+
+# Resultados de compilación de .NET
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Archivos de entorno y secretos locales (si aplica)
+.env
+appsettings.Development.json

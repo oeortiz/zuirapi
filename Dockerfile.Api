@@ -1,0 +1,19 @@
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+
+COPY ["ApiRequestZuir.Api/ApiRequestZuir.Api.csproj", "ApiRequestZuir.Api/"]
+RUN dotnet restore "ApiRequestZuir.Api/ApiRequestZuir.Api.csproj"
+
+COPY . .
+WORKDIR /src/ApiRequestZuir.Api
+RUN dotnet publish "ApiRequestZuir.Api.csproj" -c Release -o /app/publish --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
+WORKDIR /app
+
+COPY --from=build /app/publish .
+
+ENV ASPNETCORE_HTTP_PORTS=8080
+EXPOSE 8080
+
+ENTRYPOINT ["dotnet", "ApiRequestZuir.Api.dll"]

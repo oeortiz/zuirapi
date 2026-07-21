@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.10.34916.146
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApiRequestZuir", "ApiRequestZuir\ApiRequestZuir.csproj", "{C4DD00EE-FB70-437C-B8C1-F7AA193DA98B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApiRequestZuir.Api", "ApiRequestZuir.Api\ApiRequestZuir.Api.csproj", "{D36D583A-F4AA-410F-B3E5-602A59032FB1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C4DD00EE-FB70-437C-B8C1-F7AA193DA98B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C4DD00EE-FB70-437C-B8C1-F7AA193DA98B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C4DD00EE-FB70-437C-B8C1-F7AA193DA98B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C4DD00EE-FB70-437C-B8C1-F7AA193DA98B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D36D583A-F4AA-410F-B3E5-602A59032FB1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D36D583A-F4AA-410F-B3E5-602A59032FB1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D36D583A-F4AA-410F-B3E5-602A59032FB1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D36D583A-F4AA-410F-B3E5-602A59032FB1}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {9D5DDC91-5A53-4EE2-B983-97FC5F7AF664}
+	EndGlobalSection
+EndGlobal
