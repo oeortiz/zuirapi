@@ -1,0 +1,54 @@
+.readme-content {
+    max-width: 900px;
+}
+
+    .readme-content ::deep h1,
+    .readme-content ::deep h2,
+    .readme-content ::deep h3 {
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .readme-content ::deep pre {
+        background-color: #f5f5f5;
+        border: 1px solid #e1e1e1;
+        border-radius: 4px;
+        padding: 0.75rem 1rem;
+        overflow-x: auto;
+    }
+
+    .readme-content ::deep code {
+        background-color: #f5f5f5;
+        padding: 0.1rem 0.3rem;
+        border-radius: 3px;
+    }
+
+    .readme-content ::deep pre code {
+        background-color: transparent;
+        padding: 0;
+    }
+
+    .readme-content ::deep pre.mermaid {
+        display: flex;
+        justify-content: center;
+        background-color: #fff;
+    }
+
+    .readme-content ::deep table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-bottom: 1rem;
+        overflow-x: auto;
+        display: block;
+    }
+
+    .readme-content ::deep th,
+    .readme-content ::deep td {
+        border: 1px solid #d6d5d5;
+        padding: 0.4rem 0.6rem;
+        text-align: left;
+    }
+
+    .readme-content ::deep th {
+        background-color: #f0f0f0;
+    }
